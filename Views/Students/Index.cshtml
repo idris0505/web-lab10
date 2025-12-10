@@ -1,0 +1,60 @@
+﻿@using X.PagedList.Mvc.Core
+@using X.PagedList
+@model X.PagedList.IPagedList<UniversityPortal.Models.Student>
+@{
+    ViewData["Title"] = "Students";
+}
+
+<h1>Students</h1>
+
+<p>
+    <a asp-action="Create" class="btn btn-success">Create New</a>
+</p>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>
+                <a asp-action="Index" asp-route-sortOrder="@ViewBag.NameSort">Name</a>
+            </th>
+            <th>Address</th>
+            <th>
+                <a asp-action="Index" asp-route-sortOrder="@ViewBag.CampusSort">Campus</a>
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+                <tr>
+                    <td>@item.Id</td>
+                    <td>@item.Name</td>
+                    <td>@item.Address</td>
+                    <td>@item.Campus?.Name</td>
+                    <td>
+                        <a asp-action="Edit" asp-route-id="@item.Id">Edit</a> |
+                        <a asp-action="Details" asp-route-id="@item.Id">Details</a> |
+                        <a asp-action="Delete" asp-route-id="@item.Id">Delete</a>
+                    </td>
+                </tr>
+        }
+    </tbody>
+</table>
+
+
+@if (Model.PageCount > 1)
+{
+        <div class="mt-3">
+        @Html.PagedListPager(Model,
+                             page => Url.Action("Index",
+                                     new { page, sortOrder = ViewBag.CurrentSort }),
+                             new PagedListRenderOptions
+                             {
+                                 UlElementClasses = new[] { "pagination" },
+                                 LiElementClasses = new[] { "page-item" },
+                                 PageClasses = new[] { "page-link" }
+                             })
+        </div>
+}
